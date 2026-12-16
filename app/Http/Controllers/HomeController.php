@@ -8,13 +8,16 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $sedangParkir = KendaraanParkir::whereNull('jam_keluar')
-            ->orderBy('jam_masuk', 'desc')
-            ->take(6)
+        $sedangParkirQuery = KendaraanParkir::whereNull('jam_keluar')
+            ->orderBy('jam_masuk', 'desc');
+
+        $jumlahSedangParkir = (clone $sedangParkirQuery)->count();
+        $sedangParkir = $sedangParkirQuery->take(6)->get();
+
+        $terbaru = KendaraanParkir::orderBy('jam_masuk', 'desc')
+            ->take(8)
             ->get();
 
-        $terbaru = KendaraanParkir::orderBy('jam_masuk', 'desc')->take(8)->get();
-
-        return view('beranda', compact('sedangParkir', 'terbaru'));
+        return view('beranda', compact('sedangParkir', 'terbaru', 'jumlahSedangParkir'));
     }
 }
